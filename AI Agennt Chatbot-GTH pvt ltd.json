@@ -1,0 +1,199 @@
+{
+  "name": "AI Agennt Chatbot-GTH pvt ltd",
+  "nodes": [
+    {
+      "parameters": {
+        "public": true,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        0
+      ],
+      "id": "1276e06d-088d-4b25-9b73-ce404add9594",
+      "name": "When chat message received",
+      "webhookId": "8f468304-9595-407c-9288-3619d9387446"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "You are a helpful assistant whos job is to answer queires of the user Giri's Tech Hub it institute and software company. check the attached google sheet for all the answer before you answer anything to the user.\n\nyou have access to the gmail tool, you can send the mail to the officials if you dont the answer to the question, make sure you ask the user email as well so that you can mark them CC"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        352,
+        0
+      ],
+      "id": "3710d505-c1bd-4dfc-bfa6-11b2597be825",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.1,
+      "position": [
+        224,
+        224
+      ],
+      "id": "2e821154-e67d-4430-afa0-80bd4ff91615",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "7iFCXrL1hRhqIRSl",
+          "name": "Google Gemini(PaLM) Api account-Nikhil person"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "This google sheet contains details about Giri's Tech Hub",
+        "documentId": {
+          "__rl": true,
+          "value": "1Gomv9gG_qvGy806iMAKt534ieBnCc97ZjPJabHww9as",
+          "mode": "list",
+          "cachedResultName": "Giri's Tech Hub-Details",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Gomv9gG_qvGy806iMAKt534ieBnCc97ZjPJabHww9as/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Gomv9gG_qvGy806iMAKt534ieBnCc97ZjPJabHww9as/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        480,
+        224
+      ],
+      "id": "8bd5714f-8306-4c62-932c-1bf88179f8eb",
+      "name": "Get row(s) in sheet in Google Sheets",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "TizSH5arZyA2LxuJ",
+          "name": "Google Sheets OAuth2 API nikhiljankar888"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "contextWindowLength": 10
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        352,
+        224
+      ],
+      "id": "91e1c5e6-25ea-451a-bd88-c9302d80d8b9",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "sendTo": "nikhiljankar888@gmail.com",
+        "subject": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Subject', ``, 'string') }}",
+        "emailType": "text",
+        "message": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Message', ``, 'string') }}",
+        "options": {
+          "appendAttribution": false,
+          "ccList": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('CC', ``, 'string') }}"
+        }
+      },
+      "type": "n8n-nodes-base.gmailTool",
+      "typeVersion": 2.2,
+      "position": [
+        608,
+        224
+      ],
+      "id": "35a41c82-8d67-4f66-8716-218658733efc",
+      "name": "Send a message in Gmail",
+      "webhookId": "09396885-ef5b-4745-8425-38148f9a7e09",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "4M4z5I98bIfjrsQ4",
+          "name": "Gmail OAuth2 API-"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet in Google Sheets": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message in Gmail": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "9c6af924-9673-45ad-813f-e8fbfedb929b",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "49258d8e28267b510d412a920adaa39b06da6a0e622b069068d995e380831db2"
+  },
+  "id": "kPvGcXde5MpLGPKb",
+  "tags": []
+}
